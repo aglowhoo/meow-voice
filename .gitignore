@@ -1,0 +1,14 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+apk/
+# 取得した部品
+app/libs/
+# 署名（鍵はプロジェクトの外に置くが、念のため）
+*.jks
+*.keystore
+signing.properties
+keystore.properties

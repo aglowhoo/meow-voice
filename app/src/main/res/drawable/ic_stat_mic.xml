@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 通知のアイコン（ステータスバー用の単色）。耳のあるマイク -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M7,8L7.4,1.2L11.5,4.4Z M12.5,4.4L16.6,1.2L17,8Z" />
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+        android:pathData="M7,8.5A5,5 0 0 1 17,8.5V10.5A5,5 0 0 1 7,10.5Z M10,9m-1.1,0a1.1,1.1 0 1,0 2.2,0a1.1,1.1 0 1,0 -2.2,0 M14,9m-1.1,0a1.1,1.1 0 1,0 2.2,0a1.1,1.1 0 1,0 -2.2,0" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8" android:strokeLineCap="round"
+        android:pathData="M4.5,11a7.5,7.5 0 0 0 15,0M12,18.5v3M8,21.8h8" />
+</vector>

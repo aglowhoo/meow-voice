@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 画面の見本の色（明るい表示）。暗い表示は values-night/colors.xml -->
+<resources>
+    <color name="bg">#FFF6F3EF</color>
+    <color name="card">#FFFFFFFF</color>
+    <color name="text">#FF2B2F36</color>
+    <color name="text_sub">#FF9A9EA8</color>
+    <color name="accent">#FFD9577A</color>
+    <color name="on_accent">#FFFFFFFF</color>
+    <color name="accent_soft">#FFF8E4EA</color>
+    <color name="line">#FFE6E0D8</color>
+    <color name="strong">#FF2B2F36</color>
+    <color name="on_strong">#FFFFFFFF</color>
+    <color name="splash_background">#FFF6F3EF</color>
+    <!-- アイコンは Meow Note と同じ色 -->
+    <color name="icon_background">#FFF6F3EF</color>
+    <color name="icon_cat">#FFD9577A</color>
+    <color name="snack_bg">#FF2B2F36</color>
+    <color name="snack_action">#FFF5A9BD</color>
+    <color name="record_dot">#FFD0342C</color>
+</resources>

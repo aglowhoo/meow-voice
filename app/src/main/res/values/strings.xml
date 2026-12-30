@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Meow Voice</string>
+
+    <!-- ここから：画面の見本と仕様にある文言。言い換えない -->
+    <string name="title_memo">メモ</string>
+    <string name="title_timer">タイマー</string>
+    <string name="search">検索</string>
+    <string name="settings">設定</string>
+    <string name="back">戻る</string>
+    <string name="play">再生</string>
+    <string name="speak">話す</string>
+    <string name="header_title">MEOW VOICE</string>
+    <string name="speak_button">話す₍^. .^₎∫</string>
+    <string name="make_timer">%1$sのタイマーにする</string>
+    <string name="add_manual">手で追加</string>
+    <string name="plus_minute">＋1分</string>
+    <string name="stop">止める</string>
+    <string name="history_title">声の指示の履歴</string>
+    <string name="history_note">1日で消えます</string>
+    <string name="timer_started">%1$sのタイマーを始めました</string>
+    <string name="cancel_action">取り消す</string>
+    <string name="to_memo">メモにする</string>
+    <string name="recording">録音中</string>
+    <string name="recording_hint">タイマーの指示は、黙ると自動で止まります</string>
+    <string name="tap_to_speak">タップして話す</string>
+    <string name="ringing_title">時間になりました</string>
+    <string name="timer_label">%1$sのタイマー</string>
+    <string name="notif_recording">録音中　%1$s</string>
+    <string name="notif_ringing">%1$s　時間になりました</string>
+    <string name="notif_missed">%1$sのタイマーが鳴りました</string>
+    <string name="theme">テーマ</string>
+    <string name="theme_system">端末に合わせる</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="section_notification">通知</string>
+    <string name="standby">常駐通知</string>
+    <string name="standby_about">通知欄からすぐに話せます</string>
+    <string name="section_data">データ</string>
+    <string name="export">録音と文字を書き出す</string>
+    <string name="licenses">ライセンス</string>
+    <!-- ここまで -->
+
+    <!-- ここから：見本にない文言。2026-12-31 にユーザーが決めた。言い換えない -->
+    <string name="empty_memos">まだメモはありません</string>
+    <string name="search_hint">メモを検索</string>
+    <string name="search_none">一致するメモがみつかりません</string>
+    <string name="search_close">検索を閉じる</string>
+    <string name="search_clear">検索語を消す</string>
+    <string name="transcribing">文字起こし中…</string>
+    <string name="not_transcribed">まだ文字にしていません</string>
+    <string name="transcribe_failed">文字にできませんでした</string>
+    <string name="no_speech">（言葉が聞き取れませんでした）</string>
+    <string name="play_stop">再生を止める</string>
+    <string name="share">共有</string>
+    <string name="share_text">文字</string>
+    <string name="share_audio">録音</string>
+    <string name="delete">削除</string>
+    <string name="delete_title">削除</string>
+    <string name="delete_body">このメモを削除しますか？録音も消えます。</string>
+    <!-- 設定画面。Meow シリーズでそろえる（meow-layout.md） -->
+    <string name="settings_title">アプリ設定</string>
+    <string name="section_display">表示</string>
+    <string name="section_other">そのほか</string>
+    <string name="licenses_about">フォントやライブラリのライセンスを表示します</string>
+    <string name="export_about">すべての録音と文字を、ZIP ファイルにまとめて保存します</string>
+    <string name="cancel">キャンセル</string>
+    <string name="add_timer_title">タイマーを追加</string>
+    <string name="timer_name">名前（任意）</string>
+    <string name="hours">時間</string>
+    <string name="minutes">分</string>
+    <string name="seconds">秒</string>
+    <string name="start_timer">始める</string>
+    <string name="mic_needed">マイクの許可が必要です</string>
+    <string name="mic_failed">マイクを開けませんでした</string>
+    <string name="open_settings">設定を開く</string>
+    <string name="export_done">書き出しました</string>
+    <string name="export_failed">書き出しに失敗しました</string>
+    <string name="channel_ring">タイマー</string>
+    <string name="channel_missed">鳴ったタイマー</string>
+    <string name="channel_recording">録音</string>
+    <string name="widget_about">ホーム画面から話せます</string>
+    <!-- ここまで -->
+</resources>
