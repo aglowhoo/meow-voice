@@ -1,6 +1,7 @@
 package com.meowvoice.app.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -222,7 +223,7 @@ private fun Footer() {
         runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: ""
     }
     Column(Modifier.fillMaxWidth().padding(top = 28.dp, bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        CatFace(color = c.accent, size = 28.dp)
+        Image(remember(c.accent) { Icons.cat(c.accent) }, contentDescription = null)
         Spacer(Modifier.height(6.dp))
         Text(stringResource(R.string.header_title), color = c.textSub, fontSize = 12.sp, letterSpacing = 3.sp)
         Text("ver $version", color = c.textSub, fontSize = 11.sp)

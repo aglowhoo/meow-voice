@@ -1,18 +1,12 @@
 package com.meowvoice.app.ui
 
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.layout.size
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
-import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
 
 /** 画面の見本の SVG と同じ形のアイコン（24×24） */
@@ -52,28 +46,46 @@ object Icons {
     val share = stroke("M12 15V3M8 7l4-4 4 4M5 12v8h14v-8")
     val delete = stroke("M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13")
     val close = stroke("M6 6l12 12M18 6L6 18")
-}
 
-/** 塗りの猫の顔。形は Meow Note と同じ */
-@Composable
-fun CatFace(color: Color, size: Dp = 24.dp) {
-    Canvas(Modifier.size(size)) {
-        val w = this.size.width
-        val h = this.size.height
-        val path = Path().apply {
-            // 左耳 → 頭のてっぺん → 右耳 → 頬 → あご
-            moveTo(w * 0.14f, h * 0.18f)
-            lineTo(w * 0.38f, h * 0.34f)
-            quadraticTo(w * 0.5f, h * 0.30f, w * 0.62f, h * 0.34f)
-            lineTo(w * 0.86f, h * 0.18f)
-            lineTo(w * 0.86f, h * 0.56f)
-            quadraticTo(w * 0.86f, h * 0.86f, w * 0.5f, h * 0.86f)
-            quadraticTo(w * 0.14f, h * 0.86f, w * 0.14f, h * 0.56f)
-            close()
-        }
-        drawPath(path, color)
-        val eye = Color.White.copy(alpha = 0.9f)
-        drawCircle(eye, radius = w * 0.045f, center = Offset(w * 0.38f, h * 0.58f))
-        drawCircle(eye, radius = w * 0.045f, center = Offset(w * 0.62f, h * 0.58f))
-    }
+    /** 設定画面の下の猫。アプリのアイコン（ic_launcher_foreground）と同じ形で、地の丸は付けない */
+    fun cat(body: Color): ImageVector = ImageVector.Builder(
+        name = "cat", defaultWidth = 30.dp, defaultHeight = 38.dp, viewportWidth = 56f, viewportHeight = 71f,
+    ).addGroup(translationX = -26f, translationY = -20f)
+        .addPath(
+            // 耳と、丸いマイク
+            pathData = addPathNodes("M39.5,44L41,23L53,33Z M55,33L67,23L68.5,44Z M38,47A16,16 0,0 1,70 47V55A16,16 0,0 1,38 55Z"),
+            fill = SolidColor(body),
+        )
+        .addPath(
+            pathData = addPathNodes(
+                "M43.8,49a3.2,3.2 0,1 0,6.4 0a3.2,3.2 0,1 0,-6.4 0ZM57.8,49a3.2,3.2 0,1 0,6.4 0a3.2,3.2 0,1 0,-6.4 0Z",
+            ),
+            fill = SolidColor(Color.White),
+        )
+        .addPath(
+            // 口は「ω」
+            pathData = addPathNodes("M50,55q2,3.4 4,0q2,3.4 4,0"),
+            stroke = SolidColor(Color.White),
+            strokeLineWidth = 2f,
+            strokeLineCap = StrokeCap.Round,
+            strokeLineJoin = StrokeJoin.Round,
+        )
+        .addPath(
+            // ヒゲは白の半透明（アイコンと同じ）
+            pathData = addPathNodes("M40.5,53.5L45.5,54.5M41,59L45.5,57.5M67.5,53.5L62.5,54.5M67,59L62.5,57.5"),
+            stroke = SolidColor(Color.White),
+            strokeAlpha = 0.55f,
+            strokeLineWidth = 1.4f,
+            strokeLineCap = StrokeCap.Round,
+        )
+        .addPath(
+            // マイクの受けと台
+            pathData = addPathNodes("M31,56a23,23 0,0 0,46 0M54,79v7M44,86h20"),
+            stroke = SolidColor(body),
+            strokeLineWidth = 4f,
+            strokeLineCap = StrokeCap.Round,
+            strokeLineJoin = StrokeJoin.Round,
+        )
+        .clearGroup()
+        .build()
 }
