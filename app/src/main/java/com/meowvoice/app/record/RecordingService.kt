@@ -91,6 +91,7 @@ class RecordingService : Service() {
         )
         return Notification.Builder(this, Channels.RECORDING)
             .setSmallIcon(R.drawable.ic_stat_mic)
+            .setColor(getColor(R.color.icon_cat))
             .setContentTitle(getString(R.string.notif_recording, Formats.length(elapsed)))
             .setContentIntent(open)
             .setOngoing(true)

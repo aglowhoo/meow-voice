@@ -29,6 +29,7 @@ object StandbyNotification {
         )
         val notification = Notification.Builder(context, Channels.STANDBY)
             .setSmallIcon(R.drawable.ic_stat_mic)
+            .setColor(context.getColor(R.color.icon_cat))
             .setContentTitle(context.getString(R.string.tap_to_speak))
             .setContentIntent(speak)
             .setDeleteIntent(dismissed)
