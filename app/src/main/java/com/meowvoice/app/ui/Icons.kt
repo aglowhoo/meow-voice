@@ -47,44 +47,29 @@ object Icons {
     val delete = stroke("M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13")
     val close = stroke("M6 6l12 12M18 6L6 18")
 
-    /** 設定画面の下の猫。アプリのアイコン（ic_launcher_foreground）と同じ形で、地の丸は付けない */
+    /** 設定画面のいちばん下の猫。アプリのアイコン（ic_launcher_foreground.xml）から地の丸を除いた絵 */
     fun cat(body: Color): ImageVector = ImageVector.Builder(
-        name = "cat", defaultWidth = 30.dp, defaultHeight = 38.dp, viewportWidth = 56f, viewportHeight = 71f,
-    ).addGroup(translationX = -26f, translationY = -20f)
+        name = "cat", defaultWidth = 34.dp, defaultHeight = 38.dp, viewportWidth = 56f, viewportHeight = 62f,
+    ).addGroup(translationX = -26f, translationY = -22f)
         .addPath(
-            // 耳と、丸いマイク
-            pathData = addPathNodes("M39.5,44L41,23L53,33Z M55,33L67,23L68.5,44Z M38,47A16,16 0,0 1,70 47V55A16,16 0,0 1,38 55Z"),
+            pathData = addPathNodes(
+                "M34,44L38,26L51,38ZM57,38L70,26L74,44ZM38,37H70A8,8 0,0 1,78 45V72A8,8 0,0 1,70 80H38A8,8 0,0 1,30 72V45A8,8 0,0 1,38 37Z",
+            ),
             fill = SolidColor(body),
         )
         .addPath(
             pathData = addPathNodes(
-                "M43.8,49a3.2,3.2 0,1 0,6.4 0a3.2,3.2 0,1 0,-6.4 0ZM57.8,49a3.2,3.2 0,1 0,6.4 0a3.2,3.2 0,1 0,-6.4 0Z",
+                "M40.6,55a3.4,3.4 0,1 0,6.8 0a3.4,3.4 0,1 0,-6.8 0ZM60.6,55a3.4,3.4 0,1 0,6.8 0a3.4,3.4 0,1 0,-6.8 0Z",
             ),
             fill = SolidColor(Color.White),
         )
         .addPath(
-            // 口は「ω」
-            pathData = addPathNodes("M50,55q2,3.4 4,0q2,3.4 4,0"),
-            stroke = SolidColor(Color.White),
-            strokeLineWidth = 2f,
-            strokeLineCap = StrokeCap.Round,
-            strokeLineJoin = StrokeJoin.Round,
+            pathData = addPathNodes("M50,61q2,3.4 4,0q2,3.4 4,0"),
+            stroke = SolidColor(Color.White), strokeLineWidth = 2f, strokeLineCap = StrokeCap.Round,
         )
         .addPath(
-            // ヒゲは白の半透明（アイコンと同じ）
-            pathData = addPathNodes("M40.5,53.5L45.5,54.5M41,59L45.5,57.5M67.5,53.5L62.5,54.5M67,59L62.5,57.5"),
-            stroke = SolidColor(Color.White),
-            strokeAlpha = 0.55f,
-            strokeLineWidth = 1.4f,
-            strokeLineCap = StrokeCap.Round,
-        )
-        .addPath(
-            // マイクの受けと台
-            pathData = addPathNodes("M31,56a23,23 0,0 0,46 0M54,79v7M44,86h20"),
-            stroke = SolidColor(body),
-            strokeLineWidth = 4f,
-            strokeLineCap = StrokeCap.Round,
-            strokeLineJoin = StrokeJoin.Round,
+            pathData = addPathNodes("M33,59.5L40,60.5M33.5,64.5L40,63.5M75,59.5L68,60.5M74.5,64.5L68,63.5"),
+            stroke = SolidColor(Color.White), strokeAlpha = 0.55f, strokeLineWidth = 1.4f, strokeLineCap = StrokeCap.Round,
         )
         .clearGroup()
         .build()

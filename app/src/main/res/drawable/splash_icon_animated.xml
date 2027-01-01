@@ -1,62 +1,109 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  起動画面の「耳ぴょこ」：左耳 → 右耳の順にぴょこっと立ち、最後にまばたき（合計 約 0.9 秒）。
-  アイコン背景つきの起動画面では 240dp のうち中央の直径 160dp が見える
+  起動画面のアニメ「耳ぴょこ」：左耳 → 右耳の順に立ち、まばたきと一緒に右下の丸が出て、マイクの線が書かれる（合計 約 1 秒）。
+  アイコン背景つきの起動画面では 240dp のうち中央の直径 160dp が見えるので、その中に収まる大きさにしている
 -->
 <animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt">
     <aapt:attr name="android:drawable">
         <vector android:width="240dp" android:height="240dp"
             android:viewportWidth="108" android:viewportHeight="108">
-            <group android:scaleX="0.76" android:scaleY="0.76" android:pivotX="54" android:pivotY="54.5" android:translateY="-0.5">
-                <group android:name="earL" android:pivotX="46" android:pivotY="40" android:scaleX="0" android:scaleY="0">
-                    <path android:fillColor="@color/icon_cat" android:pathData="M39.5,44L41,23L53,33Z" />
+            <!-- 猫の大きさは前と同じで、並びはアプリのアイコンと同じ（0.78 ÷ 0.74 倍） -->
+            <group android:scaleX="1.054" android:scaleY="1.054" android:pivotX="54" android:pivotY="54">
+                <group android:translateX="-2" android:translateY="-3">
+                    <group android:scaleX="0.74" android:scaleY="0.74" android:pivotX="54" android:pivotY="53">
+                        <group android:name="earL" android:pivotX="42.5" android:pivotY="44" android:scaleY="0">
+                            <path android:fillColor="@color/icon_cat" android:pathData="M34,44L38,26L51,38Z" />
+                        </group>
+                        <group android:name="earR" android:pivotX="65.5" android:pivotY="44" android:scaleY="0">
+                            <path android:fillColor="@color/icon_cat" android:pathData="M57,38L70,26L74,44Z" />
+                        </group>
+                        <path android:fillColor="@color/icon_cat"
+                            android:pathData="M38,37H70A8,8 0 0 1 78,45V72A8,8 0 0 1 70,80H38A8,8 0 0 1 30,72V45A8,8 0 0 1 38,37Z" />
+                        <group android:name="eyes" android:pivotX="54" android:pivotY="55">
+                            <path android:fillColor="#FFFFFF" android:pathData="M44,55m-3.4,0a3.4,3.4 0 1,0 6.8,0a3.4,3.4 0 1,0 -6.8,0" />
+                            <path android:fillColor="#FFFFFF" android:pathData="M64,55m-3.4,0a3.4,3.4 0 1,0 6.8,0a3.4,3.4 0 1,0 -6.8,0" />
+                        </group>
+                        <path android:strokeColor="#FFFFFF" android:strokeWidth="2" android:strokeLineCap="round"
+                            android:pathData="M50,61q2,3.4 4,0q2,3.4 4,0" />
+                        <path android:strokeColor="#8CFFFFFF" android:strokeWidth="1.4" android:strokeLineCap="round"
+                            android:pathData="M33,59.5L40,60.5M33.5,64.5L40,63.5M75,59.5L68,60.5M74.5,64.5L68,63.5" />
+                    </group>
                 </group>
-                <group android:name="earR" android:pivotX="62" android:pivotY="40" android:scaleX="0" android:scaleY="0">
-                    <path android:fillColor="@color/icon_cat" android:pathData="M55,33L67,23L68.5,44Z" />
+                <!-- 右下の丸とマイク。外の輪は猫との間のすき間で、起動画面の丸い地の色にする -->
+                <group android:name="mark" android:pivotX="69" android:pivotY="69" android:scaleX="0" android:scaleY="0">
+                    <path android:fillColor="@color/icon_background" android:pathData="M57,69a12,12 0 1,0 24,0a12,12 0 1,0 -24,0Z" />
+                    <path android:fillColor="@color/icon_cat" android:pathData="M59,69a10,10 0 1,0 20,0a10,10 0 1,0 -20,0Z" />
+                    <group android:pivotX="12" android:pivotY="12" android:scaleX="0.6" android:scaleY="0.6"
+                        android:translateX="57" android:translateY="57">
+                        <path android:name="micBody" android:strokeColor="#FFFFFF" android:strokeWidth="2.8"
+                            android:strokeLineCap="round" android:strokeLineJoin="round" android:trimPathEnd="0"
+                            android:pathData="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z" />
+                        <path android:name="micArc" android:strokeColor="#FFFFFF" android:strokeWidth="2.8"
+                            android:strokeLineCap="round" android:strokeLineJoin="round" android:trimPathEnd="0"
+                            android:pathData="M5.5 11.5a6.5 6.5 0 0 0 13 0" />
+                        <path android:name="micStem" android:strokeColor="#FFFFFF" android:strokeWidth="2.8"
+                            android:strokeLineCap="round" android:strokeLineJoin="round" android:trimPathEnd="0"
+                            android:pathData="M12 18v3" />
+                    </group>
                 </group>
-                <path android:fillColor="@color/icon_cat" android:pathData="M38,47A16,16 0 0 1 70,47V55A16,16 0 0 1 38,55Z" />
-                <group android:name="eyes" android:pivotX="54" android:pivotY="49">
-                    <path android:fillColor="#FFFFFF" android:pathData="M47,49m-3.2,0a3.2,3.2 0 1,0 6.4,0a3.2,3.2 0 1,0 -6.4,0 M61,49m-3.2,0a3.2,3.2 0 1,0 6.4,0a3.2,3.2 0 1,0 -6.4,0" />
-                </group>
-                <path android:strokeColor="#FFFFFF" android:strokeWidth="2" android:strokeLineCap="round"
-                    android:strokeLineJoin="round" android:pathData="M50,55q2,3.4 4,0q2,3.4 4,0" />
-                <path android:strokeColor="#8CFFFFFF" android:strokeWidth="1.4" android:strokeLineCap="round"
-                    android:pathData="M40.5,53.5L45.5,54.5M41,59L45.5,57.5M67.5,53.5L62.5,54.5M67,59L62.5,57.5" />
-                <path android:strokeColor="@color/icon_cat" android:strokeWidth="4" android:strokeLineCap="round"
-                    android:strokeLineJoin="round" android:pathData="M31,56a23,23 0 0 0 46,0M54,79v7M44,86h20" />
             </group>
         </vector>
     </aapt:attr>
 
     <target android:name="earL">
         <aapt:attr name="android:animation">
-            <set>
-                <objectAnimator android:propertyName="scaleX" android:valueFrom="0" android:valueTo="1"
-                    android:startOffset="120" android:duration="340" android:interpolator="@android:anim/overshoot_interpolator" />
-                <objectAnimator android:propertyName="scaleY" android:valueFrom="0" android:valueTo="1"
-                    android:startOffset="120" android:duration="340" android:interpolator="@android:anim/overshoot_interpolator" />
-            </set>
+            <objectAnimator android:propertyName="scaleY" android:valueFrom="0" android:valueTo="1"
+                android:startOffset="120" android:duration="320"
+                android:interpolator="@android:anim/overshoot_interpolator" />
         </aapt:attr>
     </target>
     <target android:name="earR">
         <aapt:attr name="android:animation">
-            <set>
-                <objectAnimator android:propertyName="scaleX" android:valueFrom="0" android:valueTo="1"
-                    android:startOffset="260" android:duration="340" android:interpolator="@android:anim/overshoot_interpolator" />
-                <objectAnimator android:propertyName="scaleY" android:valueFrom="0" android:valueTo="1"
-                    android:startOffset="260" android:duration="340" android:interpolator="@android:anim/overshoot_interpolator" />
-            </set>
+            <objectAnimator android:propertyName="scaleY" android:valueFrom="0" android:valueTo="1"
+                android:startOffset="250" android:duration="320"
+                android:interpolator="@android:anim/overshoot_interpolator" />
         </aapt:attr>
     </target>
     <target android:name="eyes">
         <aapt:attr name="android:animation">
             <set android:ordering="sequentially">
                 <objectAnimator android:propertyName="scaleY" android:valueFrom="1" android:valueTo="0.1"
-                    android:startOffset="700" android:duration="70" />
+                    android:startOffset="680" android:duration="70" />
                 <objectAnimator android:propertyName="scaleY" android:valueFrom="0.1" android:valueTo="1"
                     android:duration="110" />
             </set>
+        </aapt:attr>
+    </target>
+    <!-- まばたきと一緒に丸がぽんと出て、そのあとマイクの線が書かれる -->
+    <target android:name="mark">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator android:propertyName="scaleX" android:valueFrom="0" android:valueTo="1"
+                    android:startOffset="620" android:duration="200"
+                    android:interpolator="@android:anim/overshoot_interpolator" />
+                <objectAnimator android:propertyName="scaleY" android:valueFrom="0" android:valueTo="1"
+                    android:startOffset="620" android:duration="200"
+                    android:interpolator="@android:anim/overshoot_interpolator" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="micBody">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="trimPathEnd" android:valueFrom="0" android:valueTo="1"
+                android:startOffset="800" android:duration="200" />
+        </aapt:attr>
+    </target>
+    <target android:name="micArc">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="trimPathEnd" android:valueFrom="0" android:valueTo="1"
+                android:startOffset="800" android:duration="200" />
+        </aapt:attr>
+    </target>
+    <target android:name="micStem">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="trimPathEnd" android:valueFrom="0" android:valueTo="1"
+                android:startOffset="800" android:duration="200" />
         </aapt:attr>
     </target>
 </animated-vector>

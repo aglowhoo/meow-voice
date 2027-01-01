@@ -39,7 +39,7 @@ import com.meowvoice.app.ui.rememberNotificationAccess
 import kotlin.concurrent.thread
 
 /** 起動画面の「耳ぴょこ」が終わるまでの時間 */
-private const val SPLASH_ANIMATION_MS = 950L
+private const val SPLASH_ANIMATION_MS = 1100L
 
 private enum class Screen { HOME, EDIT, SETTINGS, LICENSES }
 
